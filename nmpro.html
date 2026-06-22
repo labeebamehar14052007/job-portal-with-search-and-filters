@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Portal</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0e0f0f;
+}
+
+header{
+background:linear-gradient(135deg,#5c1650,#631a47);
+color:white;
+padding:25px;
+text-align:center;
+}
+
+header h1{
+font-size:36px;
+}
+
+.container{
+width:90%;
+margin:20px auto;
+}
+
+.filters{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:20px;
+}
+
+.filters input,
+.filters select{
+padding:12px;
+border:1px solid #ccc;
+border-radius:8px;
+flex:1;
+font-size:16px;
+}
+
+.job-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.job-card{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.job-card:hover{
+transform:translateY(-5px);
+}
+
+.job-card h2{
+color:#97078b;
+margin-bottom:10px;
+}
+
+.job-card p{
+margin:8px 0;
+}
+
+.btn{
+margin-top:10px;
+padding:10px 15px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+background:#881374;
+color:white;
+font-size:15px;
+}
+
+.btn:hover{
+background:#581358;
+}
+
+.saved{
+background:green;
+}
+
+#savedCount{
+background:white;
+color:#6b0c56;
+padding:8px 15px;
+border-radius:20px;
+display:inline-block;
+margin-top:10px;
+font-weight:bold;
+}
+
+footer{
+text-align:center;
+padding:20px;
+margin-top:30px;
+background:#222;
+color:white;
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>💼 Job Portal</h1>
+<p>Find Your Dream Job Easily</p>
+<div id="savedCount">Saved Jobs: 0</div>
+</header>
+
+<div class="container">
+
+<div class="filters">
+
+<input
+type="text"
+id="search"
+placeholder="Search Job Role..."
+>
+
+<select id="locationFilter">
+<option value="all">All Locations</option>
+<option value="Chennai">Chennai</option>
+<option value="Bangalore">Bangalore</option>
+<option value="Hyderabad">Hyderabad</option>
+<option value="Remote">Remote</option>
+</select>
+
+</div>
+
+<div class="job-container" id="jobContainer"></div>
+
+</div>
+
+<footer>
+© 2026 Job Portal Project | BCA Final Project
+</footer>
+
+<script>
+
+const jobs = [
+
+{
+title:"Frontend Developer",
+company:"Infosys",
+location:"Chennai",
+salary:"₹4.5 LPA"
+},
+
+{
+title:"Backend Developer",
+company:"TCS",
+location:"Bangalore",
+salary:"₹5.5 LPA"
+},
+
+{
+title:"React Developer",
+company:"Wipro",
+location:"Remote",
+salary:"₹6 LPA"
+},
+
+{
+title:"UI/UX Designer",
+company:"HCL",
+location:"Hyderabad",
+salary:"₹4 LPA"
+},
+
+{
+title:"Java Developer",
+company:"Accenture",
+location:"Chennai",
+salary:"₹5 LPA"
+},
+
+{
+title:"Full Stack Developer",
+company:"Zoho",
+location:"Chennai",
+salary:"₹7 LPA"
+}
+
+];
+
+const jobContainer =
+document.getElementById("jobContainer");
+
+const search =
+document.getElementById("search");
+
+const locationFilter =
+document.getElementById("locationFilter");
+
+let savedJobs = 0;
+
+function displayJobs(jobArray){
+
+jobContainer.innerHTML="";
+
+if(jobArray.length===0){
+
+jobContainer.innerHTML=
+"<h2>No Jobs Found</h2>";
+
+return;
+}
+
+jobArray.forEach(job=>{
+
+const card=document.createElement("div");
+
+card.classList.add("job-card");
+
+card.innerHTML=`
+
+<h2>${job.title}</h2>
+
+<p><strong>Company:</strong>
+${job.company}</p>
+
+<p><strong>Location:</strong>
+${job.location}</p>
+
+<p><strong>Salary:</strong>
+${job.salary}</p>
+
+<button class="btn saveBtn">
+⭐ Save Job
+</button>
+
+`;
+
+const btn=card.querySelector(".saveBtn");
+
+btn.addEventListener("click",()=>{
+
+if(btn.innerText==="⭐ Save Job"){
+
+btn.innerText="✅ Saved";
+btn.classList.add("saved");
+savedJobs++;
+
+}
+else{
+
+btn.innerText="⭐ Save Job";
+btn.classList.remove("saved");
+savedJobs--;
+
+}
+
+document.getElementById("savedCount")
+.innerText=
+"Saved Jobs: "+savedJobs;
+
+});
+
+jobContainer.appendChild(card);
+
+});
+
+}
+
+function filterJobs(){
+
+const keyword=
+search.value.toLowerCase();
+
+const location=
+locationFilter.value;
+
+const filteredJobs=
+jobs.filter(job=>{
+
+const roleMatch=
+job.title.toLowerCase()
+.includes(keyword);
+
+const locationMatch=
+location==="all" ||
+job.location===location;
+
+return roleMatch &&
+locationMatch;
+
+});
+
+displayJobs(filteredJobs);
+
+}
+
+search.addEventListener(
+"keyup",
+filterJobs
+);
+
+locationFilter.addEventListener(
+"change",
+filterJobs
+);
+
+displayJobs(jobs);
+
+</script>
+
+</body>
+</html>
